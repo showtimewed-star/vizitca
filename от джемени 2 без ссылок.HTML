@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Татьяна Николаева | Обучение ведущих</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Подключаем AOS для анимации появления -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent-red: #cc0000;
+            --accent-bright: #ff0000; 
+            --bg-color: #0f0f10; 
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --white: #ffffff;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --max-width: 1100px;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-font-smoothing: antialiased;
+            cursor: none; 
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--white); 
+            line-height: 1.2;
+            overflow-x: hidden;
+        }
+
+        /* Кастомный курсор */
+        #cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--white);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+        #cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Эффект шума */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Блок Hero */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 20px 40px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 110%;
+            background: linear-gradient(to bottom, 
+                        rgba(15, 15, 16, 0) 0%, 
+                        rgba(15, 15, 16, 0.4) 50%, 
+                        rgba(15, 15, 16, 0.9) 90%, 
+                        var(--bg-color) 100%), 
+                        url('my-photo.png') no-repeat center 10%;
+            background-size: cover;
+            z-index: -1;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (min-width: 1024px) {
+            .hero {
+                height: 700px;
+                justify-content: center;
+                padding-bottom: 0;
+            }
+            .hero-bg {
+                background-position: center 5%;
+                background-size: cover;
+            }
+            .container {
+                max-width: var(--max-width);
+                display: flex;
+                flex-direction: column;
+            }
+            .hero-info h1 {
+                font-size: 90px !important;
+                max-width: 800px;
+                letter-spacing: -4px;
+            }
+        }
+
+        .hero-info h1 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            text-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        /* Обновленный порядок подписей */
+        .hero-info p {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent-bright);
+            font-weight: 700;
+        }
+
+        .hero-info .subtitle-first {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-btns { flex-direction: row; }
+        }
+
+        .btn {
+            display: block;
+            padding: 22px 35px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-radius: 2px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-bright));
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(179, 0, 0, 0.3);
+        }
+
+        .btn-red:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(179, 0, 0, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--bg-color);
+            border-color: var(--white);
+        }
+
+        .main-content {
+            padding: 40px 20px 100px;
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            .main-content { margin-top: -80px; }
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--white);
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            padding: 45px 35px;
+            border-radius: 4px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+        }
+
+        .label-red {
+            color: var(--accent-bright);
+            font-weight: 900;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 35px;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        @media (min-width: 1024px) {
+            .label-red { font-size: 42px !important; margin-bottom: 50px; }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .cards-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        .card-active {
+            border-color: var(--accent-bright);
+            background: rgba(179,0,0,0.05);
+        }
+
+        .manifesto {
+            margin: 100px 0;
+            padding-left: 30px;
+            border-left: 5px solid var(--accent-bright);
+            max-width: 900px;
+        }
+
+        .manifesto h2 {
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 1024px) {
+            .manifesto h2 { font-size: 56px; }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 70px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .stats b { font-size: 42px; display: block; color: var(--accent-bright); margin-bottom: 10px; font-weight: 900; }
+        .stats span { font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,0.4); letter-spacing: 2px; }
+
+        .footer-frame {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 20px;
+            display: inline-block;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .footer-frame:hover {
+            border-color: var(--accent-bright);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .tg-link {
+            display: inline-block;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 13px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--accent-bright);
+            padding: 5px 0;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .tg-link:hover {
+            color: var(--accent-bright);
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 1023px) {
+            #cursor, #cursor-follower { display: none; }
+            * { cursor: auto; }
+            .label-red, .hero-info p, .stats b, .tg-link {
+                text-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <div class="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="container" data-aos="fade-up" data-aos-duration="1200">
+            <div class="hero-info">
+                <h1>ТАТЬЯНА <br>НИКОЛАЕВА</h1>
+                <!-- Сначала руководитель -->
+                <div class="subtitle-first">руководитель тренингового центра</div>
+                <!-- Затем обучение -->
+                <p>Обучение ведущих</p>
+            </div>
+            
+            <div class="hero-btns">
+                <a href="https://productime.ru/iiprofi" class="btn btn-red" target="_blank">Практикум по нейросетям</a>
+                <a href="https://nikolaevacourse.ru/beginners" class="btn btn-outline" target="_blank">Оставить заявку на обучение</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            
+            <span class="label-red" data-aos="fade-right">Программы обучения:</span>
+
+            <div class="cards-grid">
+                <a href="https://productime.ru/iiprofi" class="card" target="_blank" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Нейросети для творцов</h3>
+                    <p>Технологии искусственного интеллекта в ежедневном креативе</p>
+                </a>
+
+                <a href="https://nikolaevacourse.ru/beginners" class="card" target="_blank" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Ивент база</h3>
+                    <p>Системный фундамент для успешного старта в профессии</p>
+                </a>
+
+                <a href="#" class="card" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Дизайнер эмоций PRO</h3>
+                    <p>Продвинутый уровень ведущего с командой цифровых ассистентов</p>
+                </a>
+
+                <div class="card card-active" data-aos="fade-up" data-aos-delay="400">
+                    <h3 style="color: var(--white);">Show Time</h3>
+                    <p style="color: rgba(255,255,255,0.85);">главная ежегодная конференция для ведущих в Москве</p>
+                </div>
+            </div>
+
+            <div class="manifesto" data-aos="fade-left">
+                <h2>СМЫСЛЫ. ТЕХНОЛОГИИ. <br>РЕЗУЛЬТАТ.</h2>
+                <p>Обучение, которое меняет подход к работе. Внедряем нейросети, выстраиваем личный бренд и создаем продукт, за который платят больше.</p>
+            </div>
+
+            <div class="stats" data-aos="zoom-in">
+                <div><b>20+</b><span>Лет опыта</span></div>
+                <div><b>4000+</b><span>Учеников</span></div>
+                <div><b>6</b><span>Стран</span></div>
+            </div>
+
+            <footer data-aos="fade-up" style="text-align: center;">
+                <div class="footer-frame">
+                    <a href="https://t.me/nikolaevacoach" class="tg-link" target="_blank">вступить в телеграм канал для ведущих →</a>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const bg = document.getElementById('hero-bg');
+            if(bg) bg.style.transform = `translateY(${scrolled * 0.4}px)`;
+        });
+
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX - 16 + 'px';
+                follower.style.top = e.clientY - 16 + 'px';
+            }, 50);
+        });
+
+        const interactiveElements = document.querySelectorAll('a, .card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                follower.style.transform = 'scale(2)';
+                follower.style.background = 'rgba(255,255,255,0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                follower.style.transform = 'scale(1)';
+                follower.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
